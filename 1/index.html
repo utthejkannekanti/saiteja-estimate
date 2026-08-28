@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sai Teja Jewellery Works - Valuation</title>
+    <link rel="manifest" href="data:application/manifest+json,{%22name%22:%22Sai%20Teja%20Jewellery%22,%22short_name%22:%22STJ%20Works%22,%22start_url%22:%22.%22,%22display%22:%22standalone%22,%22background_color%22:%22#ffffff%22,%22theme_color%22:%22#b38728%22}">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.1/html-to-image.min.js"></script>
+    
+    <style>
+        :root {
+            --rich-gold: #b38728;
+            --paper-cream: #fdfcf9;
+            --charcoal: #1a1a1a;
+            --border-gold: rgba(179, 135, 40, 0.4);
+        }
+        body { font-family: 'Montserrat', sans-serif; background-color: #f4f4f4; margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+        .calculator-luxury { width: 100%; max-width: 440px; background: white; padding: 30px; border-radius: 4px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-top: 6px solid var(--rich-gold); margin-bottom: 30px; }
+        .calc-header h2 { font-family: 'Cinzel', serif; font-size: 18px; text-align: center; color: var(--charcoal); letter-spacing: 2px; margin-top: 0; }
+        .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+        .full-row { grid-column: span 2; }
+        .field-label { font-size: 10px; font-weight: 700; color: #999; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 5px; display: block; }
+        input { width: 100%; box-sizing: border-box; padding: 10px 0; border: none; border-bottom: 1px solid #ddd; font-size: 15px; font-weight: 600; outline: none; transition: 0.3s; }
+        input:focus { border-bottom-color: var(--rich-gold); }
+        .btn-rich { width: 100%; background: var(--charcoal); color: white; padding: 16px; border: none; margin-top: 25px; font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 2px; cursor: pointer; transition: 0.4s; }
+        #capture-box { display: none; padding: 10px; background: #f4f4f4; }
+        #receipt-card { width: 400px; background: var(--paper-cream); padding: 15px; position: relative; }
+        .card-inner { border: 1px solid var(--rich-gold); padding: 40px 30px; position: relative; background: white; }
+        .card-inner::after { content: ""; position: absolute; top: 6px; left: 6px; right: 6px; bottom: 6px; border: 1px solid var(--border-gold); pointer-events: none; }
+        .brand-section { text-align: center; margin-bottom: 30px; }
+        .brand-name { font-family: 'Cinzel', serif; font-size: 18px; font-weight: 800; margin: 0; color: var(--charcoal); letter-spacing: 1px; }
+        .brand-sub { font-size: 10px; letter-spacing: 4px; color: var(--rich-gold); margin: 6px 0; text-transform: uppercase; font-weight: 600; }
+        .details-list { margin-top: 20px; }
+        .row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid rgba(0,0,0,0.03); }
+        .row-label { font-size: 10px; color: #888; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+        .row-val { font-size: 13px; font-weight: 700; color: var(--charcoal); }
+        .row-pure { background-color: #fffaf0; border-left: 3px solid var(--rich-gold); padding-left: 10px; margin: 5px 0; }
+        .grand-total-wrap { margin-top: 30px; text-align: center; border-top: 1px solid var(--rich-gold); padding-top: 20px; }
+        .total-label { font-size: 10px; letter-spacing: 3px; color: #999; font-weight: 700; text-transform: uppercase; }
+        .total-price { font-family: 'Cinzel', serif; font-size: 32px; color: var(--charcoal); margin-top: 10px; display: block; font-weight: 800; }
+        .footer-note { font-size: 9px; color: #bbb; text-align: center; margin-top: 25px; line-height: 1.6; }
+        .btn-group { display: none; width: 100%; max-width: 440px; gap: 10px; margin-top: 20px; }
+        .btn-action { flex: 1; padding: 16px; border: none; font-family: 'Cinzel'; font-size: 11px; letter-spacing: 1px; cursor: pointer; border-radius: 2px; }
+
+        .brand-mini { font-family:'Cinzel',serif; color:var(--rich-gold); font-size:10px; letter-spacing:2px; text-align:center; font-weight:800; }
+        .gold-line { height:1px; width:48px; background:var(--rich-gold); margin:12px auto; }
+        .section-title { font-family:'Cinzel',serif; font-size:12px; letter-spacing:1.5px; color:var(--charcoal); font-weight:800; text-transform:uppercase; }
+        .customer-section { border-bottom:1px solid #eee; padding-bottom:8px; }
+        .items-header { display:flex; justify-content:space-between; align-items:center; margin-top:22px; }
+        .add-item-btn { border:1px solid var(--rich-gold); background:#fffaf0; color:#8b6718; padding:8px 10px; font-size:10px; font-weight:700; cursor:pointer; letter-spacing:.5px; }
+        .item-card { border:1px solid #e8e1d3; background:#fffdf8; padding:15px; margin-top:14px; position:relative; }
+        .item-card-head { display:flex; justify-content:space-between; align-items:center; color:var(--rich-gold); font-size:10px; font-weight:800; letter-spacing:1.5px; }
+        .remove-item { border:0; background:transparent; color:#b55; font-size:10px; cursor:pointer; }
+        .discount-box { margin-top:18px; background:#fffaf0; border:1px solid #eadfca; padding:12px 14px; }
+        .discount-box input { background:transparent; }
+        .estimate-meta { background:#faf7ef; border-top:1px solid #eee4ce; border-bottom:1px solid #eee4ce; padding:12px 0; margin-bottom:18px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+        .estimate-meta div:last-child { grid-column:span 2; }
+        .estimate-meta span { display:block; font-size:8px; color:#999; letter-spacing:1px; text-transform:uppercase; margin-bottom:3px; }
+        .estimate-meta strong { font-size:10px; color:var(--charcoal); }
+        .shop-address { font-size:8px; color:#777; line-height:1.5; margin-top:8px; }
+        .shop-phone { font-size:9px; font-weight:700; color:var(--rich-gold); margin-top:7px; letter-spacing:.5px; }
+        .brand-tag { font-size:7px; letter-spacing:1px; color:#999; margin:5px 0 0; text-transform:uppercase; }
+        .item-output { border-bottom:1px solid #e7dfd0; padding-bottom:12px; margin-bottom:15px; }
+        .item-output-title { display:flex; justify-content:space-between; align-items:center; font-family:'Cinzel',serif; font-size:11px; color:var(--charcoal); margin-bottom:6px; padding-bottom:7px; border-bottom:1px solid var(--border-gold); }
+        .item-output-title strong { color:var(--rich-gold); font-size:12px; }
+        .red { color:#c35b5b !important; }
+        .summary-box { background:#faf7ef; padding:10px 14px; margin-top:10px; }
+        .summary-row { display:flex; justify-content:space-between; padding:6px 0; font-size:11px; color:#555; }
+        .discount-row strong { color:#b45d5d; }
+        .ornament-corner { position:absolute; color:var(--rich-gold); font-size:12px; z-index:2; }
+        .corner-tl{top:11px;left:11px}.corner-tr{top:11px;right:11px}.corner-bl{bottom:11px;left:11px}.corner-br{bottom:11px;right:11px}
+        @media(max-width:520px){ body{padding:10px}.calculator-luxury{padding:22px 18px}.item-card{padding:12px} #receipt-card{width:400px;transform-origin:top center} #capture-box{overflow-x:auto;width:100%} }
+    </style>
+</head>
+<body>
+
+    <div class="calculator-luxury">
+        <div class="calc-header">
+            <div class="brand-mini">SAI TEJA JEWELLERY WORKS</div>
+            <h2>Gold Valuation</h2>
+            <div class="gold-line"></div>
+        </div>
+
+        <div class="customer-section">
+            <div class="section-title">Customer Details</div>
+            <div class="input-row">
+                <div class="field"><label class="field-label">Customer Name</label><input type="text" id="customerName" placeholder="Customer name"></div>
+                <div class="field"><label class="field-label">Mobile Number</label><input type="tel" id="customerMobile" placeholder="Mobile number"></div>
+            </div>
+        </div>
+
+        <div class="items-header">
+            <div class="section-title">Ornament Details</div>
+            <button type="button" class="add-item-btn" onclick="addItem()">＋ Add Item</button>
+        </div>
+        <div id="itemsContainer"></div>
+
+        <div class="discount-box">
+            <label class="field-label">Discount (₹)</label>
+            <input type="number" id="discount" value="0" min="0" placeholder="0">
+            <div style="font-size:8px;color:#999;margin-top:7px;line-height:1.4">Discount is applied after the existing valuation calculation. The last entered gold rate is remembered automatically.</div>
+        </div>
+
+        <button class="btn-rich" onclick="calculate()">Generate Premium Estimate</button>
+    </div>
+
+    <div id="capture-box">
+        <div id="receipt-card">
+            <div class="card-inner">
+                <div class="ornament-corner corner-tl">✦</div><div class="ornament-corner corner-tr">✦</div>
+                <div class="ornament-corner corner-bl">✦</div><div class="ornament-corner corner-br">✦</div>
+                <div class="brand-section">
+                    <p class="brand-name">SAI TEJA JEWELLERY WORKS</p>
+                    <p class="brand-sub">GOLD • SILVER • BIS HALLMARK</p>
+                    <p class="brand-tag">ALL TYPES OF GOLD &amp; SILVER ORNAMENTS MAKER</p>
+                    <div class="gold-line"></div>
+                    <div class="shop-address">H. No: 5-4-599, Plot No. 59/A, Kamalanagar, Vanasthalipuram,<br>Hyderabad – 500070<br><b>Beside Siddhartha Model High School</b></div>
+                    <div class="shop-phone">9866121314 &nbsp;•&nbsp; 9553121314</div>
+                </div>
+
+                <div class="estimate-meta">
+                    <div><span>Customer</span><strong id="outCustomer">Walk-in Customer</strong></div>
+                    <div><span>Mobile</span><strong id="outMobile">—</strong></div>
+                    <div><span>Date &amp; Time</span><strong id="outDate"></strong></div>
+                </div>
+
+                <div id="outItems" class="details-list"></div>
+
+                <div class="summary-box">
+                    <div class="summary-row"><span>Subtotal</span><strong>₹ <span id="outSubtotal">0</span></strong></div>
+                    <div class="summary-row discount-row"><span>Discount</span><strong>− ₹ <span id="outDiscount">0</span></strong></div>
+                </div>
+                <div class="grand-total-wrap">
+                    <span class="total-label">Grand Valuation Total</span>
+                    <strong class="total-price" id="outTotal">₹ 0</strong>
+                </div>
+                <div class="footer-note">This is an estimate based on the details provided.<br>Excellence in Craftsmanship • Vanasthalipuram</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="btn-group" id="btnGroup">
+        <button class="btn-action" style="background: #25D366; color: white;" id="shareBtn" onclick="shareAsImage()">📸 Share Estimate</button>
+        <button class="btn-action" style="background: #fff; border: 1px solid #ddd; color: #666;" onclick="window.location.reload()">Reset</button>
+    </div>
+
+<script>
+    let itemCount = 0;
+    const GOLD_RATE_KEY = 'saiteja_last_gold_rate_1g';
+    const DEFAULT_GOLD_RATE = 14100;
+
+    function getRememberedGoldRate() {
+        const saved = parseFloat(localStorage.getItem(GOLD_RATE_KEY));
+        return Number.isFinite(saved) && saved > 0 ? saved : DEFAULT_GOLD_RATE;
+    }
+
+    function rememberGoldRate(rate) {
+        const value = parseFloat(rate);
+        if (Number.isFinite(value) && value > 0) localStorage.setItem(GOLD_RATE_KEY, value);
+    }
+
+    function addItem() {
+        itemCount++;
+        const div = document.createElement('div');
+        div.className = 'item-card';
+        div.id = `item-${itemCount}`;
+        div.innerHTML = `
+            <div class="item-card-head"><span>ITEM ${itemCount}</span>${itemCount > 1 ? `<button type="button" class="remove-item" onclick="removeItem(${itemCount})">Remove</button>` : ''}</div>
+            <div class="input-row">
+                <div class="field full-row"><label class="field-label">Ornament Name</label><input type="text" class="item-name" placeholder="Necklace / Haram"></div>
+                <div class="field full-row"><label class="field-label">Current Gold Rate (1g)</label><input type="number" class="item-rate" value="${getRememberedGoldRate()}" oninput="rememberGoldRate(this.value)"></div>
+                <div class="field"><label class="field-label">Gross Wt (g)</label><input type="number" class="item-gross" placeholder="0.00"></div>
+                <div class="field"><label class="field-label">Stone Wt (g)</label><input type="number" class="item-stoneW" placeholder="0.00"></div>
+                <div class="field"><label class="field-label">Making Charge (₹)</label><input type="number" class="item-making" placeholder="0"></div>
+                <div class="field"><label class="field-label">Stone Charge (₹)</label><input type="number" class="item-stoneC" placeholder="0"></div>
+            </div>`;
+        document.getElementById('itemsContainer').appendChild(div);
+    }
+    function removeItem(id) { const el = document.getElementById(`item-${id}`); if (el) el.remove(); }
+
+    function calculate() {
+        const cards = document.querySelectorAll('.item-card');
+        if (!cards.length) addItem();
+        const finalCards = document.querySelectorAll('.item-card');
+        const customerName = document.getElementById('customerName').value.trim() || 'Walk-in Customer';
+        const customerMobile = document.getElementById('customerMobile').value.trim() || '—';
+        const discount = Math.max(0, parseFloat(document.getElementById('discount').value) || 0);
+        // Remember the latest valid 1g gold rate for the next estimate/session.
+        const firstRate = finalCards[0]?.querySelector('.item-rate')?.value;
+        rememberGoldRate(firstRate);
+        let subtotal = 0;
+        let output = '';
+
+        finalCards.forEach((card, index) => {
+            const rate = parseFloat(card.querySelector('.item-rate').value) || 0;
+            const name = card.querySelector('.item-name').value || 'Gold Ornament';
+            const gross = parseFloat(card.querySelector('.item-gross').value) || 0;
+            const stoneW = parseFloat(card.querySelector('.item-stoneW').value) || 0;
+            const making = parseFloat(card.querySelector('.item-making').value) || 0;
+            const stoneC = parseFloat(card.querySelector('.item-stoneC').value) || 0;
+
+            // CORE CALCULATION LOGIC — unchanged from the original page.
+            let net = gross - stoneW;
+            let wastage = net * 0.10;
+            let copper = net * 0.05;
+            let pure = (net + wastage) - copper;
+            let total = (pure * rate) + making + stoneC;
+            subtotal += total;
+
+            output += `<div class="item-output">
+                <div class="item-output-title"><span>${index + 1}. ${escapeHtml(name).toUpperCase()}</span><strong>₹ ${Math.round(total).toLocaleString('en-IN')}</strong></div>
+                <div class="row"><span class="row-label">Gross Weight</span><span class="row-val">${gross.toFixed(2)} g</span></div>
+                <div class="row"><span class="row-label">Stone Weight</span><span class="row-val red">- ${stoneW.toFixed(2)} g</span></div>
+                <div class="row"><span class="row-label">Net Gold Weight</span><span class="row-val">${net.toFixed(2)} g</span></div>
+                <div class="row"><span class="row-label">Wastage (10%)</span><span class="row-val">+ ${wastage.toFixed(2)} g</span></div>
+                <div class="row"><span class="row-label">Remove Copper (5%)</span><span class="row-val">- ${copper.toFixed(2)} g</span></div>
+                <div class="row row-pure"><span class="row-label">Pure Gold (24K)</span><span class="row-val">${pure.toFixed(3)} g</span></div>
+                <div class="row"><span class="row-label">Gold Rate / g</span><span class="row-val">₹ ${rate.toLocaleString('en-IN')}</span></div>
+                <div class="row"><span class="row-label">Making Charges</span><span class="row-val">₹ ${making.toLocaleString('en-IN')}</span></div>
+                <div class="row"><span class="row-label">Stone Charges</span><span class="row-val">₹ ${stoneC.toLocaleString('en-IN')}</span></div>
+            </div>`;
+        });
+
+        const total = Math.max(0, subtotal - discount);
+        document.getElementById('outCustomer').innerText = customerName;
+        document.getElementById('outMobile').innerText = customerMobile;
+        document.getElementById('outDate').innerText = new Date().toLocaleString('en-IN', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit', hour12:true });
+        document.getElementById('outItems').innerHTML = output;
+        document.getElementById('outSubtotal').innerText = Math.round(subtotal).toLocaleString('en-IN');
+        document.getElementById('outDiscount').innerText = Math.round(discount).toLocaleString('en-IN');
+        document.getElementById('outTotal').innerText = '₹ ' + Math.round(total).toLocaleString('en-IN');
+        document.getElementById('capture-box').style.display = 'block';
+        document.getElementById('btnGroup').style.display = 'flex';
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    function escapeHtml(value) { return String(value).replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c])); }
+
+    async function shareAsImage() {
+        const node = document.getElementById('receipt-card');
+        const btn = document.getElementById('shareBtn');
+        btn.innerText = 'Generating Estimate...';
+        setTimeout(async () => {
+            try {
+                const blob = await htmlToImage.toBlob(node, { pixelRatio: 3, backgroundColor: '#f4f4f4' });
+                const file = new File([blob], 'SaiTeja_Valuation.png', { type: 'image/png' });
+                if (navigator.share) await navigator.share({ files: [file], title: 'Gold Estimate', text: 'Sai Teja Jewellery Works Valuation' });
+                else alert('Take a screenshot to share.');
+            } catch (e) { alert('Sharing failed.'); }
+            finally { btn.innerText = '📸 Share Estimate'; }
+        }, 500);
+    }
+
+    addItem();
+
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js').then(reg => console.log('Sai Teja App Offline Ready.')).catch(err => console.log('Offline setup failed.'));
+        });
+    }
+</script>
+</body>
+
+</html>
